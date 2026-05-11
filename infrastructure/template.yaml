@@ -1,0 +1,86 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Transform: AWS::Serverless-2016-10-31
+Description: Serverless RAG Inference Pipeline
+
+Globals:
+  Function:
+    Timeout: 30
+    MemorySize: 512
+    Runtime: python3.11
+    Architectures:
+      - arm64
+    Environment:
+      Variables:
+        BEDROCK_REGION: !Ref AWS::Region
+        S3_BUCKET: !Ref IndexBucket
+        FAISS_INDEX_KEY: "faiss_index.zip"
+        DYNAMODB_TABLE: !Ref ConversationTable
+        TOP_K: "3"
+
+Resources:
+  IndexBucket:
+    Type: AWS::S3::Bucket
+    Properties:
+      BucketEncryption:
+        ServerSideEncryptionConfiguration:
+          - ServerSideEncryptionByDefault:
+              SSEAlgorithm: AES256
+
+  ConversationTable:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions:
+        - AttributeName: SessionId
+          AttributeType: S
+      KeySchema:
+        - AttributeName: SessionId
+          KeyType: HASH
+      # Required by DynamoDBChatMessageHistory
+      # Actually DynamoDBChatMessageHistory uses SessionId as primary key
+
+  ChatFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: ../
+      Handler: src.lambda_handler.lambda_handler
+      Policies:
+        - Statement:
+            - Effect: Allow
+              Action:
+                - bedrock:InvokeModel
+              Resource: "*"
+        - S3ReadPolicy:
+            BucketName: !Ref IndexBucket
+        - DynamoDBCrudPolicy:
+            TableName: !Ref ConversationTable
+      Events:
+        ChatApi:
+          Type: HttpApi
+          Properties:
+            Path: /chat
+            Method: post
+            ApiId: !Ref ServerlessHttpApi
+
+  ServerlessHttpApi:
+    Type: AWS::Serverless::HttpApi
+    Properties:
+      CorsConfiguration:
+        AllowOrigins:
+          - "*"
+        AllowMethods:
+          - POST
+          - OPTIONS
+        AllowHeaders:
+          - Content-Type
+
+Outputs:
+  ApiUrl:
+    Description: "API Gateway endpoint URL"
+    Value: !Sub "https://${ServerlessHttpApi}.execute-api.${AWS::Region}.amazonaws.com/chat"
+  S3BucketName:
+    Description: "S3 Bucket to upload FAISS index"
+    Value: !Ref IndexBucket
+  DynamoTableName:
+    Description: "DynamoDB table name"
+    Value: !Ref ConversationTable

@@ -1,0 +1,27 @@
+CORPORATE IT AND SECURITY POLICY
+Version: 2.4
+Effective Date: January 1, 2025
+
+1. ACCEPTABLE USE OF IT RESOURCES
+1.1. Company-provided laptops, mobile devices, and software are strictly for business use. Personal use must be kept to an absolute minimum and must not interfere with daily work activities.
+1.2. Employees are strictly prohibited from installing unauthorized software, browser extensions, or bypassing administrative controls on company devices. All software requests must go through the IT Service Desk.
+
+2. PASSWORD AND AUTHENTICATION
+2.1. All employee accounts require Multi-Factor Authentication (MFA).
+2.2. Passwords must be at least 14 characters long, contain a mix of uppercase, lowercase, numbers, and special characters, and must be changed every 90 days.
+2.3. Sharing passwords or MFA tokens with colleagues, contractors, or external parties is a violation of company policy and grounds for immediate termination.
+
+3. DATA CLASSIFICATION AND HANDLING
+3.1. Public: Information that can be freely shared outside the company (e.g., marketing materials).
+3.2. Internal: Information meant only for employees (e.g., org charts, internal memos).
+3.3. Confidential: Sensitive business information (e.g., financial forecasts, strategic plans, unreleased product details). Must be encrypted at rest and in transit.
+3.4. Restricted: Highly sensitive personal or compliance-related data (e.g., PHI, PII, HR records). Access is granted strictly on a need-to-know basis and requires VP-level approval.
+
+4. REMOTE WORK GUIDELINES
+4.1. When working remotely, employees must connect to the corporate Virtual Private Network (VPN) before accessing any Internal, Confidential, or Restricted resources.
+4.2. Work from public Wi-Fi networks (cafes, airports) is permitted only if the VPN is active.
+4.3. Devices must auto-lock after 5 minutes of inactivity.
+
+5. INCIDENT REPORTING
+5.1. Any suspected security incident, including lost devices, suspected phishing emails, or unauthorized access attempts, must be reported to the Security Operations Center (SOC) immediately via the hotline at 555-0199 or email at soc@company.internal.
+5.2. Employees must not attempt to investigate or remediate security incidents themselves.
